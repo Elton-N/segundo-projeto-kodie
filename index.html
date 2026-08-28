@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetCare - Guia de Cuidados e Aprendizado Web</title>
+  <!-- Vinculação com o arquivo de estilos externo CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+    <h1>PetCare</h1>
+    <p>O seu portal completo sobre saúde animal e desenvolvimento web consciente.</p>
+
+    <!-- Menu de navegação: agrupa os links que levam para as seções da página -->
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="#apresentacao">Apresentação</a></li>
+        <li><a href="#cuidados">Cuidados Essenciais</a></li>
+        <li><a href="#html-semantico">HTML Semântico</a></li>
+        <li><a href="#aprenda-css">Aprenda CSS</a></li>
+        <li><a href="#design-responsivo">Design Responsivo</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#dicas">Dicas Rápidas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal: delimita o bloco central e exclusivo do documento -->
+  <main>
+
+<!-- Seção sobre HTML Semântico: conteúdo educativo sobre a importância do código com significado -->
+    <section id="html-semantico">
+      <h2>Aprenda sobre HTML Semântico</h2>
+      
+      <!-- Cada article isola um tópico educativo independente -->
+      <article>
+        <h3>O que é HTML Semântico?</h3>
+        <p>HTML Semântico é a prática de utilizar tags que dão significado real ao conteúdo, em vez de usar apenas tags genéricas como &lt;div&gt; e &lt;span&gt;. Isso ajuda navegadores e robôs de busca a entenderem a função de cada parte da página.</p>
+      </article>
+
+      <article>
+        <h3>Por que utilizar tags semânticas?</h3>
+        <p>Utilizar a semântica correta melhora drasticamente a acessibilidade (permitindo que leitores de tela para pessoas com deficiência visual naveguem facilmente) e otimiza o SEO (posição do site nos buscadores como o Google).</p>
+      </article>
+
+      <article>
+        <h3>Exemplos de Tags Semânticas</h3>
+        <ul>
+          <li><strong>&lt;header&gt;:</strong> Define o cabeçalho de uma página ou seção.</li>
+          <li><strong>&lt;main&gt;:</strong> Contém o conteúdo principal e exclusivo da página.</li>
+          <li><strong>&lt;section&gt;:</strong> Delimita um agrupamento temático de conteúdos.</li>
+          <li><strong>&lt;article&gt;:</strong> Conteúdo independente que faz sentido por si só.</li>
+          <li><strong>&lt;footer&gt;:</strong> Define o rodapé com informações de encerramento.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Seção sobre CSS: explicações sobre a linguagem de estilização -->
+    <section id="aprenda-css">
+      <h2>Aprenda sobre CSS</h2>
+      
+      <article>
+        <h3>O que é CSS e para que serve?</h3>
+        <p>CSS (Cascading Style Sheets) é a linguagem utilizada para estilizar elementos em HTML. Ele serve para definir a apresentação visual da página, como cores, fontes, alinhamentos, bordas e espaçamentos.</p>
+      </article>
+
+      <article>
+        <h3>Estrutura vs. Apresentação</h3>
+        <p>O HTML é responsável pela <strong>estrutura</strong> (os ossos e o conteúdo da página). O CSS é responsável pela <strong>apresentação</strong> (o visual, pele e roupas). Separar essas funções deixa o código organizado e fácil de manter.</p>
+      </article>
+
+      <article>
+        <h3>Exemplos de Propriedades CSS</h3>
+        <ul>
+          <li><code>color: #2563eb;</code> — Define a cor do texto.</li>
+          <li><code>background-color: #f4f7fb;</code> — Define a cor de fundo do elemento.</li>
+          <li><code>font-family: 'Poppins', sans-serif;</code> — Define a família tipográfica.</li>
+          <li><code>margin: 20px;</code> — Adiciona espaçamento fora do elemento.</li>
+          <li><code>padding: 15px;</code> — Adiciona espaçamento dentro do elemento.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Seção sobre Design Responsivo -->
+    <section id="design-responsivo">
+      <h2>Design Responsivo</h2>
+      
+      <article>
+        <h3>O que é e por que é necessário?</h3>
+        <p>Design Responsivo é a técnica de construir páginas web para que se adaptem automaticamente a qualquer tamanho de tela (celulares, tablets e monitores). É essencial porque garante que qualquer usuário tenha uma boa experiência, independentemente do dispositivo que estiver usando.</p>
+      </article>
+
+      <article>
+        <h3>Componentes Responsivos e Breakpoints</h3>
+        <p><strong>Componentes Responsivos:</strong> Elementos que mudam de tamanho ou posição dinamicamente para não quebrar o layout (ex: menus que viram hambúrguer no celular).</p>
+        <p><strong>Breakpoints:</strong> Pontos de interrupção em pixels (definidos via Media Queries no CSS) onde as regras de layout mudam de acordo com a largura da tela.</p>
+      </article>
+    </section>
+
+    <!-- Galeria de mídias: utiliza figure, img e figcaption para imagens com legenda legível -->
+    <section id="galeria">
+      <h2>Galeria de Pets</h2>
+
+      <!-- Imagem 1 -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=400&q=80" alt="Gato de olhos verdes descansando em uma mesa de madeira">
+        <figcaption>Gato doméstico descansando à tarde.</figcaption>
+      </figure>
+
+      <!-- Imagem 2 -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=400&q=80" alt="Filhote de Golden Retriever sentado no gramado">
+        <figcaption>Filhote de Golden Retriever aproveitando o jardim.</figcaption>
+      </figure>
+
+      <!-- Imagem 3 -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=400&q=80" alt="Gato malhado curioso olhando para cima">
+        <figcaption>Curiosidade natural dos felinos em casa.</figcaption>
+      </figure>
+
+      <!-- Imagem 4 -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=400&q=80" alt="Cão de porte médio com a língua para fora sorrindo">
+        <figcaption>Momentos de diversão e passeios ao ar livre.</figcaption>
+      </figure>
+
+      <!-- Imagem 5 -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=400&q=80" alt="Cão com óculos de proteção descansando suavemente">
+        <figcaption>Tranquilidade e bem-estar animal no dia a dia.</figcaption>
+      </figure>
+
+      <!-- Imagem 6 -->
+      <figure>
+        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=400&q=80" alt="Gato Siamês de olhos azuis profundos">
+        <figcaption>Gato Siamês destacando suas características marcantes.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Seção Dicas Rápidas: lista estruturada de orientações -->
+    <section id="dicas">
+      <h2>Dicas Rápidas</h2>
+      <ul>
+        <li><strong>Agua Fresca:</strong> Troque a água do seu pet ao menos duas vezes ao dia.</li>
+        <li><strong>Telas de Proteção:</strong> Proteja janelas e varandas se você possui gatos em apartamento.</li>
+        <li><strong>Identificação:</strong> Utilize coleiras com plaquinha contendo seu nome e número de telefone.</li>
+        <li><strong>Brinquedos Interativos:</strong> Evite o estresse oferecendo brinquedos seguros para roer e brincar.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Rodapé principal: dados institucionais, avisos e contatos -->
+  <footer>
+    <p><strong>Projeto PetCare</strong> — Desenvolvedor de Soluções Digitais 2026</p>
+    <p><em>Aviso: Este projeto possui finalidade exclusivamente educacional para treino de HTML Semântico.</em></p>
+    
+    <!-- Navegação secundária no rodapé para redes fictícias -->
+    <nav aria-label="Links de contato e redes sociais">
+      <ul>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#linkedin">LinkedIn</a></li>
+      </ul>
+    </nav>
+  </footer>
