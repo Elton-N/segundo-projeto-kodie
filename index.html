@@ -3,167 +3,347 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PetCare - Guia de Cuidados e Aprendizado Web</title>
-  <!-- Vinculação com o arquivo de estilos externo CSS -->
+  <title>PetCare - Cuidando bem de quem a gente ama</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
+  <!-- ==========================================================
+       CABEÇALHO PRINCIPAL DA PÁGINA
+       O <header> aqui é filho direto do <body>, por isso ele
+       representa o cabeçalho de TODA a página (não de uma seção
+       específica). Dentro dele colocamos o nome do site, uma
+       descrição curta e o menu de navegação.
+  =========================================================== -->
+  <header>
     <h1>PetCare</h1>
-    <p>O seu portal completo sobre saúde animal e desenvolvimento web consciente.</p>
+    <p>Informações simples e confiáveis para cuidar bem do seu pet no dia a dia.</p>
 
-    <!-- Menu de navegação: agrupa os links que levam para as seções da página -->
-    <nav aria-label="Navegação principal">
+    <!-- 
+      <nav> agrupa os links de navegação principais da página.
+      Usamos <nav> em vez de uma <div> comum porque esses links
+      representam a navegação do site, e não conteúdo qualquer.
+    -->
+    <nav>
       <ul>
-        <li><a href="#apresentacao">Apresentação</a></li>
-        <li><a href="#cuidados">Cuidados Essenciais</a></li>
+        <li><a href="#apresentacao">Início</a></li>
+        <li><a href="#cuidados-essenciais">Cuidados Essenciais</a></li>
         <li><a href="#html-semantico">HTML Semântico</a></li>
-        <li><a href="#aprenda-css">Aprenda CSS</a></li>
+        <li><a href="#css">CSS</a></li>
         <li><a href="#design-responsivo">Design Responsivo</a></li>
         <li><a href="#galeria">Galeria</a></li>
-        <li><a href="#dicas">Dicas Rápidas</a></li>
+        <li><a href="#dicas-rapidas">Dicas Rápidas</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- Conteúdo principal: delimita o bloco central e exclusivo do documento -->
+  <!-- ==========================================================
+       CONTEÚDO PRINCIPAL
+       O <main> representa o conteúdo único e principal da página.
+       Só deve existir um <main> por página, e ele não deve repetir
+       coisas como menu ou rodapé (que já ficam fora dele).
+  =========================================================== -->
   <main>
 
-<!-- Seção sobre HTML Semântico: conteúdo educativo sobre a importância do código com significado -->
+    <!-- ==========================================================
+         SEÇÃO DE APRESENTAÇÃO
+         <section> é usada aqui para agrupar um bloco de conteúdo
+         com um tema próprio: a apresentação/objetivo do site.
+    =========================================================== -->
+    <section id="apresentacao">
+      <h2>Cuidar de um pet é um ato de amor todos os dias</h2>
+      <p>
+        O PetCare foi criado para ajudar tutores de primeira viagem (e também
+        os mais experientes) a entenderem melhor as necessidades básicas dos
+        seus animais de estimação. Aqui você encontra informações simples
+        sobre alimentação, higiene, exercícios e saúde, além de conteúdo
+        educativo sobre como esta própria página foi construída.
+      </p>
+
+      <!-- 
+        <figure> agrupa uma imagem que tem uma legenda associada.
+        Ela é usada porque essa imagem é um conteúdo independente
+        do texto ao redor, com uma descrição própria (<figcaption>).
+      -->
+      <figure>
+        <img src="https://placedog.net/600/350?id=15" alt="Cachorro deitado confortavelmente em um tapete, olhando para a câmera">
+        <figcaption>Um lar com carinho e cuidado começa com as coisas simples do dia a dia.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ==========================================================
+         SEÇÃO "CUIDADOS ESSENCIAIS"
+         Agrupa os 4 cards de cuidados básicos com pets.
+    =========================================================== -->
+    <section id="cuidados-essenciais">
+      <h2>Cuidados Essenciais</h2>
+      <p>Quatro pilares básicos para manter seu pet saudável e feliz.</p>
+
+      <!-- 
+        Cada <article> abaixo representa um conteúdo independente:
+        faz sentido sozinho, mesmo se fosse exibido fora desta página
+        (por exemplo, compartilhado isoladamente em uma rede social).
+      -->
+      <article>
+        <h3>Alimentação</h3>
+        <img src="https://placedog.net/400/260?id=27" alt="Cachorro comendo ração em um pote no chão">
+        <p>
+          Uma alimentação balanceada, com ração adequada à idade e porte do
+          animal, é a base para um sistema imunológico forte e uma vida longa.
+        </p>
+      </article>
+
+      <article>
+        <h3>Higiene</h3>
+        <img src="https://cataas.com/cat?width=400&amp;height=260" alt="Gato sendo escovado com uma escova macia">
+        <p>
+          Banhos regulares, escovação do pelo e limpeza das orelhas e dentes
+          previnem doenças de pele e mau cheiro, além de fortalecer o vínculo
+          entre tutor e pet.
+        </p>
+      </article>
+
+      <article>
+        <h3>Exercícios</h3>
+        <img src="https://placedog.net/400/260?id=42" alt="Cachorro correndo em um parque gramado">
+        <p>
+          Passeios diários e brincadeiras ajudam a controlar o peso, gastar
+          energia acumulada e reduzir comportamentos destrutivos causados por
+          tédio.
+        </p>
+      </article>
+
+      <article>
+        <h3>Consultas Veterinárias</h3>
+        <img src="https://placedog.net/400/260?id=55" alt="Veterinário examinando um cachorro em uma mesa de consulta">
+        <p>
+          Visitas periódicas ao veterinário permitem identificar problemas de
+          saúde cedo e manter a carteira de vacinas sempre em dia.
+        </p>
+      </article>
+    </section>
+
+    <!-- ==========================================================
+         SEÇÃO EDUCATIVA: HTML SEMÂNTICO
+         Conteúdo teórico, mas ainda faz parte do tema geral da
+         página (que também serve como material de estudo).
+    =========================================================== -->
     <section id="html-semantico">
       <h2>Aprenda sobre HTML Semântico</h2>
-      
-      <!-- Cada article isola um tópico educativo independente -->
+
       <article>
         <h3>O que é HTML Semântico?</h3>
-        <p>HTML Semântico é a prática de utilizar tags que dão significado real ao conteúdo, em vez de usar apenas tags genéricas como &lt;div&gt; e &lt;span&gt;. Isso ajuda navegadores e robôs de busca a entenderem a função de cada parte da página.</p>
+        <p>
+          HTML Semântico é o uso de tags que descrevem o significado do
+          conteúdo, e não apenas sua aparência. Em vez de usar uma
+          <code>&lt;div&gt;</code> genérica para tudo, escolhemos a tag que
+          representa a função real daquele bloco na página.
+        </p>
       </article>
 
       <article>
         <h3>Por que utilizar tags semânticas?</h3>
-        <p>Utilizar a semântica correta melhora drasticamente a acessibilidade (permitindo que leitores de tela para pessoas com deficiência visual naveguem facilmente) e otimiza o SEO (posição do site nos buscadores como o Google).</p>
+        <p>
+          Elas tornam o código mais fácil de entender para outros
+          desenvolvedores, ajudam motores de busca a interpretar a página
+          corretamente e são essenciais para acessibilidade: leitores de tela
+          usam essas tags para permitir que pessoas com deficiência visual
+          naveguem pela página com mais facilidade.
+        </p>
       </article>
 
       <article>
-        <h3>Exemplos de Tags Semânticas</h3>
-        <ul>
-          <li><strong>&lt;header&gt;:</strong> Define o cabeçalho de uma página ou seção.</li>
-          <li><strong>&lt;main&gt;:</strong> Contém o conteúdo principal e exclusivo da página.</li>
-          <li><strong>&lt;section&gt;:</strong> Delimita um agrupamento temático de conteúdos.</li>
-          <li><strong>&lt;article&gt;:</strong> Conteúdo independente que faz sentido por si só.</li>
-          <li><strong>&lt;footer&gt;:</strong> Define o rodapé com informações de encerramento.</li>
-        </ul>
+        <h3>Exemplos de tags semânticas</h3>
+        <p><code>&lt;header&gt;</code> — cabeçalho de uma página ou seção, geralmente com título e navegação.</p>
+        <p><code>&lt;main&gt;</code> — conteúdo principal e único da página.</p>
+        <p><code>&lt;section&gt;</code> — agrupa conteúdo relacionado por tema, como esta própria seção.</p>
+        <p><code>&lt;article&gt;</code> — conteúdo independente, que faz sentido sozinho.</p>
+        <p><code>&lt;footer&gt;</code> — rodapé de uma página ou seção, com informações finais.</p>
       </article>
     </section>
 
-    <!-- Seção sobre CSS: explicações sobre a linguagem de estilização -->
-    <section id="aprenda-css">
+    <!-- ==========================================================
+         SEÇÃO EDUCATIVA: CSS
+    =========================================================== -->
+    <section id="css">
       <h2>Aprenda sobre CSS</h2>
-      
+
       <article>
-        <h3>O que é CSS e para que serve?</h3>
-        <p>CSS (Cascading Style Sheets) é a linguagem utilizada para estilizar elementos em HTML. Ele serve para definir a apresentação visual da página, como cores, fontes, alinhamentos, bordas e espaçamentos.</p>
+        <h3>O que é CSS?</h3>
+        <p>
+          CSS (Cascading Style Sheets) é a linguagem usada para estilizar
+          páginas web: cores, fontes, espaçamentos, layout e animações.
+          Enquanto o HTML define o que existe na página, o CSS define como
+          essas coisas aparecem visualmente.
+        </p>
       </article>
 
       <article>
-        <h3>Estrutura vs. Apresentação</h3>
-        <p>O HTML é responsável pela <strong>estrutura</strong> (os ossos e o conteúdo da página). O CSS é responsável pela <strong>apresentação</strong> (o visual, pele e roupas). Separar essas funções deixa o código organizado e fácil de manter.</p>
+        <h3>Para que serve o CSS?</h3>
+        <p>
+          Ele serve para separar o conteúdo (HTML) da apresentação visual,
+          permitindo alterar todo o visual de um site sem precisar mexer na
+          estrutura do conteúdo.
+        </p>
       </article>
 
       <article>
-        <h3>Exemplos de Propriedades CSS</h3>
-        <ul>
-          <li><code>color: #2563eb;</code> — Define a cor do texto.</li>
-          <li><code>background-color: #f4f7fb;</code> — Define a cor de fundo do elemento.</li>
-          <li><code>font-family: 'Poppins', sans-serif;</code> — Define a família tipográfica.</li>
-          <li><code>margin: 20px;</code> — Adiciona espaçamento fora do elemento.</li>
-          <li><code>padding: 15px;</code> — Adiciona espaçamento dentro do elemento.</li>
-        </ul>
+        <h3>Exemplos de propriedades CSS</h3>
+        <p><code>color</code> — define a cor do texto.</p>
+        <p><code>background-color</code> — define a cor de fundo de um elemento.</p>
+        <p><code>margin</code> e <code>padding</code> — controlam espaçamento externo e interno.</p>
+        <p><code>display: flex</code> — organiza elementos lado a lado ou em coluna, de forma flexível.</p>
+      </article>
+
+      <article>
+        <h3>Diferença entre estrutura e apresentação</h3>
+        <p>
+          Estrutura é o "esqueleto" da página, feito em HTML: o que é
+          título, o que é parágrafo, o que é uma imagem. Apresentação é a
+          "roupa" desse esqueleto, feita em CSS: cores, tamanhos, espaçamentos
+          e posicionamento. Um bom projeto mantém essas duas partes separadas.
+        </p>
       </article>
     </section>
 
-    <!-- Seção sobre Design Responsivo -->
+    <!-- ==========================================================
+         SEÇÃO EDUCATIVA: DESIGN RESPONSIVO
+    =========================================================== -->
     <section id="design-responsivo">
       <h2>Design Responsivo</h2>
-      
+
       <article>
-        <h3>O que é e por que é necessário?</h3>
-        <p>Design Responsivo é a técnica de construir páginas web para que se adaptem automaticamente a qualquer tamanho de tela (celulares, tablets e monitores). É essencial porque garante que qualquer usuário tenha uma boa experiência, independentemente do dispositivo que estiver usando.</p>
+        <h3>O que é Design Responsivo?</h3>
+        <p>
+          É a prática de construir páginas que se adaptam automaticamente ao
+          tamanho da tela em que estão sendo exibidas, seja um celular, um
+          tablet ou um monitor grande de computador.
+        </p>
       </article>
 
       <article>
-        <h3>Componentes Responsivos e Breakpoints</h3>
-        <p><strong>Componentes Responsivos:</strong> Elementos que mudam de tamanho ou posição dinamicamente para não quebrar o layout (ex: menus que viram hambúrguer no celular).</p>
-        <p><strong>Breakpoints:</strong> Pontos de interrupção em pixels (definidos via Media Queries no CSS) onde as regras de layout mudam de acordo com a largura da tela.</p>
+        <h3>Por que uma página precisa funcionar em diferentes tamanhos de tela?</h3>
+        <p>
+          Porque as pessoas acessam a internet em uma grande variedade de
+          dispositivos. Uma página que só funciona bem no computador pode
+          ficar cortada, ilegível ou difícil de usar no celular — e hoje boa
+          parte dos acessos à internet vem justamente de celulares.
+        </p>
+      </article>
+
+      <article>
+        <h3>O que são componentes responsivos?</h3>
+        <p>
+          São elementos da interface (como menus, cards e imagens) construídos
+          para se reorganizar sozinhos conforme o espaço disponível: um menu
+          pode virar um ícone de "hambúrguer" no celular, e cards que ficavam
+          lado a lado no computador passam a ficar empilhados na tela pequena.
+        </p>
+      </article>
+
+      <article>
+        <h3>O que são breakpoints?</h3>
+        <p>
+          Breakpoints são larguras de tela específicas definidas no CSS onde o
+          layout muda para se adaptar melhor. Por exemplo, uma regra pode
+          dizer "abaixo de 768px de largura, os cards ficam um embaixo do
+          outro em vez de lado a lado".
+        </p>
       </article>
     </section>
 
-    <!-- Galeria de mídias: utiliza figure, img e figcaption para imagens com legenda legível -->
+    <!-- ==========================================================
+         GALERIA DE PETS
+         Cada <figure> representa uma imagem independente com sua
+         própria legenda (<figcaption>), formando uma galeria.
+    =========================================================== -->
     <section id="galeria">
       <h2>Galeria de Pets</h2>
+      <p>Alguns companheiros que fazem o dia a dia mais feliz.</p>
 
-      <!-- Imagem 1 -->
       <figure>
-        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=400&q=80" alt="Gato de olhos verdes descansando em uma mesa de madeira">
-        <figcaption>Gato doméstico descansando à tarde.</figcaption>
+        <img src="https://placedog.net/450/320?id=3" alt="Cachorro de porte médio sentado ao ar livre">
+        <figcaption>Rex, sempre pronto para uma nova aventura.</figcaption>
       </figure>
 
-      <!-- Imagem 2 -->
       <figure>
-        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=400&q=80" alt="Filhote de Golden Retriever sentado no gramado">
-        <figcaption>Filhote de Golden Retriever aproveitando o jardim.</figcaption>
+        <img src="https://placedog.net/450/320?id=8" alt="Filhote de cachorro brincando no gramado">
+        <figcaption>Filhotes trazem energia extra para qualquer lar.</figcaption>
       </figure>
 
-      <!-- Imagem 3 -->
       <figure>
-        <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=400&q=80" alt="Gato malhado curioso olhando para cima">
-        <figcaption>Curiosidade natural dos felinos em casa.</figcaption>
+        <img src="https://cataas.com/cat?width=450&amp;height=320" alt="Gato deitado tranquilamente em um sofá">
+        <figcaption>Momentos de descanso também fazem parte da rotina.</figcaption>
       </figure>
 
-      <!-- Imagem 4 -->
       <figure>
-        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=400&q=80" alt="Cão de porte médio com a língua para fora sorrindo">
-        <figcaption>Momentos de diversão e passeios ao ar livre.</figcaption>
+        <img src="https://cataas.com/cat?width=451&amp;height=320" alt="Gato observando pela janela">
+        <figcaption>Curiosidade é uma marca registrada dos felinos.</figcaption>
       </figure>
 
-      <!-- Imagem 5 -->
       <figure>
-        <img src="https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=400&q=80" alt="Cão com óculos de proteção descansando suavemente">
-        <figcaption>Tranquilidade e bem-estar animal no dia a dia.</figcaption>
+        <img src="https://placedog.net/450/321?id=21" alt="Cachorro brincando com uma bolinha no parque">
+        <figcaption>Brincar é essencial para a saúde física e mental do pet.</figcaption>
       </figure>
 
-      <!-- Imagem 6 -->
       <figure>
-        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=400&q=80" alt="Gato Siamês de olhos azuis profundos">
-        <figcaption>Gato Siamês destacando suas características marcantes.</figcaption>
+        <img src="https://placedog.net/450/322?id=33" alt="Cachorro tomando banho em uma banheira pequena">
+        <figcaption>A hora do banho também pode ser um momento de diversão.</figcaption>
       </figure>
     </section>
 
-    <!-- Seção Dicas Rápidas: lista estruturada de orientações -->
-    <section id="dicas">
+    <!-- ==========================================================
+         SEÇÃO "DICAS RÁPIDAS"
+         Uma lista de dicas curtas. Usamos <article> para cada dica
+         porque cada uma é uma informação independente e completa
+         por si só.
+    =========================================================== -->
+    <section id="dicas-rapidas">
       <h2>Dicas Rápidas</h2>
-      <ul>
-        <li><strong>Agua Fresca:</strong> Troque a água do seu pet ao menos duas vezes ao dia.</li>
-        <li><strong>Telas de Proteção:</strong> Proteja janelas e varandas se você possui gatos em apartamento.</li>
-        <li><strong>Identificação:</strong> Utilize coleiras com plaquinha contendo seu nome e número de telefone.</li>
-        <li><strong>Brinquedos Interativos:</strong> Evite o estresse oferecendo brinquedos seguros para roer e brincar.</li>
-      </ul>
+
+      <article>
+        <h3>Água sempre fresca</h3>
+        <p>Troque a água do pet pelo menos duas vezes ao dia, principalmente em dias quentes.</p>
+      </article>
+
+      <article>
+        <h3>Evite alimentos humanos</h3>
+        <p>Chocolate, cebola e alho são tóxicos para cães e gatos — nunca ofereça esses alimentos.</p>
+      </article>
+
+      <article>
+        <h3>Vacinação em dia</h3>
+        <p>Mantenha um calendário de vacinas e vermífugos para prevenir doenças graves.</p>
+      </article>
+
+      <article>
+        <h3>Ambiente seguro</h3>
+        <p>Guarde produtos de limpeza e objetos pequenos fora do alcance do pet para evitar acidentes.</p>
+      </article>
     </section>
 
   </main>
 
-  <!-- Rodapé principal: dados institucionais, avisos e contatos -->
+  <!-- ==========================================================
+       RODAPÉ DA PÁGINA
+       O <footer> aqui está fora do <main>, então representa o
+       rodapé de toda a página: informações finais, avisos e
+       links de contato/redes sociais.
+  =========================================================== -->
   <footer>
-    <p><strong>Projeto PetCare</strong> — Desenvolvedor de Soluções Digitais 2026</p>
-    <p><em>Aviso: Este projeto possui finalidade exclusivamente educacional para treino de HTML Semântico.</em></p>
-    
-    <!-- Navegação secundária no rodapé para redes fictícias -->
-    <nav aria-label="Links de contato e redes sociais">
+    <p>PetCare — Projeto educacional sobre HTML semântico, CSS e design responsivo.</p>
+    <p>Este site foi criado apenas para fins de estudo e não substitui orientação veterinária profissional.</p>
+
+    <nav>
       <ul>
-        <li><a href="#contato">Contato</a></li>
-        <li><a href="#instagram">Instagram</a></li>
-        <li><a href="#linkedin">LinkedIn</a></li>
+        <li><a href="#contato-ficticio">Contato</a></li>
+        <li><a href="#instagram-ficticio">Instagram</a></li>
+        <li><a href="#facebook-ficticio">Facebook</a></li>
       </ul>
     </nav>
+
+    <p>Desenvolvedor de Soluções Digitais - 2026</p>
   </footer>
+
+</body>
+</html>

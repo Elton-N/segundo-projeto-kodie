@@ -1,288 +1,446 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+ margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+/* ================================================================
+   ESTRATÉGIA GERAL DE RESPONSIVIDADE (resumo)
+   ------------------------------------------------------------
+   1) "Mobile-first na cabeça, mas grid fluido primeiro":
+      Usamos CSS Grid com repeat(auto-fit, minmax(...)) nos cards
+      e na galeria. Isso já faz o layout se reorganizar sozinho
+      conforme o espaço disponível, sem precisar de uma media
+      query para cada largura de tela.
+   2) Media queries são usadas para ajustar o que o grid fluido
+      sozinho não resolve bem: espaçamentos, tamanho de fonte,
+      e o comportamento do <header>/<nav> (que não é um grid de
+      cards, e sim uma barra de navegação).
+   3) Os breakpoints (900px e 600px) não foram "chutados": eles
+      marcam os pontos em que o conteúdo começa a ficar apertado
+      demais para ler ou tocar com conforto (ver comentários perto
+      de cada media query, mais abaixo).
+================================================================ */
+
+/* ================================================================
+   VARIÁVEIS DE COR E ESPAÇAMENTO
+   Centralizam a identidade visual do projeto em um só lugar,
+   facilitando manter consistência entre todas as seções.
+================================================================ */
+:root{
+  --cor-fundo: #FFF8F0;          /* Fundo geral da página (bege bem claro, aconchegante) */
+  --cor-card: #FFFFFF;           /* Fundo dos cards e da galeria */
+  --cor-primaria: #E8734A;       /* Cor de destaque principal (título, header, links) */
+  --cor-primaria-escura: #C85A34;/* Variação mais escura, usada em hover */
+  --cor-texto: #2B2118;          /* Texto principal, escuro para boa leitura */
+  --cor-texto-secundario: #6B6259; /* Texto de apoio (parágrafos secundários) */
+  --cor-borda: #E8DCC8;          /* Bordas suaves, discretas */
+  --sombra-card: 0 2px 8px rgba(43, 33, 24, 0.08); /* Sombra leve para dar profundidade */
+  --raio-borda: 12px;            /* Arredondamento padrão usado em cards e imagens */
 }
 
-/* ==========================================================================
-   1. IMPORTAÇÃO DE FONTES E VARIÁVEIS (DESIGN SYSTEM)
-   ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap');
-
-:root {
-  /* Cores para bom contraste e hierarquia visual */
-  --bg-page: #f4f7fb;
-  --bg-card: #ffffff;
-  --text-main: #1f2937;
-  --text-muted: #4b5563;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --accent: #7c3aed;
-  --border: #e5e7eb;
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
-
-/* Reset básico para garantir comportamento padrão em todos os navegadores */
-* {
+/* ================================================================
+   RESET BÁSICO
+   Remove margem/padding padrão do navegador e garante que
+   padding e borda não aumentem o tamanho final dos elementos
+   (facilita muito o cálculo de larguras no grid).
+================================================================ */
+*{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  font-family: 'Open Sans', sans-serif;
-  background-color: var(--bg-page);
-  color: var(--text-main);
-  line-height: 1.6;
+/* ================================================================
+   ESTILO GERAL DA PÁGINA
+================================================================ */
+body{
+  font-family: 'Segoe UI', Arial, sans-serif; /* Fonte legível e disponível na maioria dos sistemas */
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6; /* Espaçamento entre linhas, melhora a leitura de textos longos */
 }
 
-/* ==========================================================================
-   2. ESTILIZAÇÃO GERAL E SEÇÕES DE CONTEÚDO (MOBILE FIRST / DESKTOP BASE)
-   ========================================================================== */
+img{
+  max-width: 100%;  /* Nenhuma imagem ultrapassa a largura do elemento pai */
+  display: block;   /* Remove o espaço fantasma que <img> tem por padrão (comportamento inline) */
+}
 
-/* Estilização do Header e Navegação */
-header {
-  background-color: var(--bg-card);
-  padding: 20px;
-  border-bottom: 1px solid var(--border);
+/* ================================================================
+   HEADER (CABEÇALHO)
+   Componente responsivo nº 1: no desktop, título e navegação
+   ficam lado a lado; em telas menores, viram uma coluna (ver
+   media queries).
+================================================================ */
+header{
+  background-color: var(--cor-primaria);
+  color: #FFFFFF;
+  padding: 24px 32px;
+  display: flex;
+  flex-wrap: wrap;           /* Permite que os itens quebrem linha em telas menores */
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;                 /* Espaço entre o bloco de título e o menu, sem precisar de margin */
+}
+
+header h1{
+  font-size: 1.8rem;
+  letter-spacing: 0.02em;
+}
+
+header p{
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9); /* Levemente translúcido, cria hierarquia com o h1 */
+  max-width: 420px;
+}
+
+header nav ul{
+  list-style: none;      /* Remove as bolinhas padrão da lista */
+  display: flex;          /* Coloca os links do menu lado a lado */
+  flex-wrap: wrap;         /* Permite que os links quebrem linha se não couberem */
+  gap: 8px 20px;           /* Espaço entre os links (linha e coluna) */
+}
+
+header nav a{
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent; /* Reserva o espaço da borda de hover, evita "pulo" de layout */
+  transition: border-color 0.2s ease;
+}
+
+header nav a:hover,
+header nav a:focus-visible{
+  border-bottom-color: #FFFFFF; /* Sublinhado ao passar o mouse/focar, sem mudar o tamanho do texto */
+}
+
+/* ================================================================
+   MAIN E SECTIONS
+   Componente responsivo nº 4: o espaçamento das seções encolhe
+   em telas menores para não desperdiçar espaço útil de tela.
+================================================================ */
+main{
+  max-width: 1100px;   /* Evita que o conteúdo fique esticado demais em monitores largos */
+  margin: 0 auto;       /* Centraliza o conteúdo horizontalmente */
+  padding: 48px 24px;
+}
+
+section{
+  margin-bottom: 64px; /* Respiro entre uma seção e outra */
+}
+
+section h2{
+  font-size: 1.6rem;
+  color: var(--cor-primaria-escura);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--cor-borda); /* Linha sutil que separa o título do conteúdo */
+}
+
+section > p{
+  color: var(--cor-texto-secundario);
+  max-width: 70ch;      /* Limita a largura da linha de texto, facilitando a leitura */
+  margin-bottom: 24px;
+}
+
+/* Artigos usados nas seções educativas (HTML Semântico, CSS, Design Responsivo) */
+#html-semantico article,
+#css article,
+#design-responsivo article{
+  background-color: var(--cor-card);
+  border-left: 4px solid var(--cor-primaria); /* Detalhe visual que remete a uma citação/destaque */
+  border-radius: 0 var(--raio-borda) var(--raio-borda) 0;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--sombra-card);
+}
+
+#html-semantico article h3,
+#css article h3,
+#design-responsivo article h3{
+  color: var(--cor-primaria-escura);
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+code{
+  background-color: var(--cor-borda);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* ================================================================
+   CARDS — SEÇÃO "CUIDADOS ESSENCIAIS"
+   Componente responsivo nº 2.
+   Usamos CSS Grid com auto-fit + minmax: o navegador calcula
+   sozinho quantas colunas cabem na largura disponível, e quando
+   não cabe mais nenhuma coluna de pelo menos 220px, o próximo
+   card "cai" para a linha de baixo automaticamente.
+================================================================ */
+#cuidados-essenciais .grid-cuidados,
+#cuidados-essenciais{
+  /* Nota: o grid é aplicado diretamente nos articles através do
+     seletor abaixo, sem precisar de uma <div> extra como wrapper */
+}
+
+#cuidados-essenciais{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Colunas fluidas: cresce e reorganiza sozinho */
+  gap: 28px; /* Espaçamento adequado entre os cards, tanto na horizontal quanto na vertical */
+  align-items: start;
+}
+
+/* O h2 e o parágrafo de introdução da seção precisam ocupar
+   a largura toda, "atravessando" todas as colunas do grid */
+#cuidados-essenciais h2,
+#cuidados-essenciais > p{
+  grid-column: 1 / -1;
+}
+
+#cuidados-essenciais article{
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  overflow: hidden;               /* Garante que a imagem respeite o arredondamento do card */
+  box-shadow: var(--sombra-card);
+  display: flex;
+  flex-direction: column;         /* Empilha imagem, título e texto verticalmente */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#cuidados-essenciais article:hover{
+  transform: translateY(-4px);    /* Pequena elevação ao passar o mouse, reforça interatividade */
+  box-shadow: 0 8px 18px rgba(43, 33, 24, 0.14);
+}
+
+#cuidados-essenciais article img{
+  width: 100%;
+  height: 170px;
+  object-fit: cover;   /* A imagem preenche o espaço sem distorcer, cortando o excesso */
+}
+
+#cuidados-essenciais article h3{
+  color: var(--cor-primaria-escura);
+  font-size: 1.15rem;
+  padding: 16px 20px 4px;         /* Espaçamento interno (hierarquia: título mais próximo da imagem) */
+}
+
+#cuidados-essenciais article p{
+  color: var(--cor-texto-secundario);
+  font-size: 0.92rem;
+  padding: 0 20px 20px;           /* Espaçamento interno do texto, "respirando" dentro do card */
+}
+
+/* ================================================================
+   GALERIA DE PETS
+   Componente responsivo nº 3.
+   Mesma estratégia de grid fluido dos cards, mas com colunas
+   um pouco mais estreitas, já que aqui o objetivo é mostrar
+   várias fotos pequenas lado a lado.
+================================================================ */
+#galeria{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+#galeria h2,
+#galeria > p{
+  grid-column: 1 / -1; /* Título e texto de introdução ocupam a largura toda do grid */
+}
+
+#galeria figure{
+  background-color: var(--cor-card);
+  border-radius: var(--raio-borda);
+  overflow: hidden;              /* Corta a imagem para respeitar os cantos arredondados */
+  box-shadow: var(--sombra-card);
+}
+
+#galeria figure img{
+  width: 100%;
+  aspect-ratio: 4 / 3;   /* Mantém a proporção da imagem consistente entre todas as fotos */
+  object-fit: cover;     /* Preenche o espaço sem esticar/distorcer a imagem */
+}
+
+#galeria figcaption{
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
   text-align: center;
 }
 
-header h1 {
-  font-family: 'Poppins', sans-serif;
-  color: var(--primary);
-  font-size: 2.2rem;
+/* ================================================================
+   DICAS RÁPIDAS
+   Também em grid, para aproveitar bem o espaço horizontal
+   disponível no desktop sem depender de larguras fixas.
+================================================================ */
+#dicas-rapidas{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
 }
 
-header p {
-  color: var(--text-muted);
-  margin-bottom: 15px;
+#dicas-rapidas h2{
+  grid-column: 1 / -1;
 }
 
-/* Menu de Navegação Flexível */
-nav ul {
+#dicas-rapidas article{
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 16px 18px;
+}
+
+#dicas-rapidas article h3{
+  color: var(--cor-primaria-escura);
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+#dicas-rapidas article p{
+  color: var(--cor-texto-secundario);
+  font-size: 0.9rem;
+}
+
+/* ================================================================
+   RODAPÉ
+================================================================ */
+footer{
+  background-color: var(--cor-texto);
+  color: #FFF8F0;
+  text-align: center;
+  padding: 32px 24px;
+}
+
+footer p{
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  color: rgba(255, 248, 240, 0.85);
+}
+
+footer nav ul{
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-}
-
-nav a {
-  text-decoration: none;
-  color: var(--primary);
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 6px;
-  background-color: #eff6ff;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-nav a:hover {
-  background-color: var(--primary);
-  color: #ffffff;
-}
-
-/* Estrutura do Conteúdo Principal */
-main {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-section {
-  background-color: var(--bg-card);
-  padding: 24px;
-  margin-bottom: 30px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
-
-h2 {
-  font-family: 'Poppins', sans-serif;
-  color: var(--primary);
-  font-size: 1.6rem;
-  margin-bottom: 20px;
-  border-bottom: 2px solid #eff6ff;
-  padding-bottom: 8px;
-}
-
-h3 {
-  font-family: 'Poppins', sans-serif;
-  color: var(--text-main);
-  margin-bottom: 10px;
-}
-
-/* ==========================================================================
-   3. COMPONENTES: CARDS ("Cuidados Essenciais")
-   ========================================================================== */
-
-/* Usamos Flexbox nos cards para que eles se reorganizem fluidamente */
-#cuidados {
-  display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 16px;
+  margin-top: 12px;
 }
 
-/* O título da seção dentro do container flex deve ocupar 100% da largura */
-#cuidados h2 {
-  width: 100%;
+footer nav a{
+  color: #FFF8F0;
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-bottom: 1px solid transparent;
 }
 
-/* Estilo individual do Card (article) */
-#cuidados article {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px;
-  /* Flex-grow: 1, Flex-shrink: 1, Flex-basis: 250px (tamanho mínimo antes de dobrar) */
-  flex: 1 1 250px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+footer nav a:hover,
+footer nav a:focus-visible{
+  border-bottom-color: #FFF8F0;
 }
 
-#cuidados article:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-}
+/* ================================================================
+   MEDIA QUERY — TABLET (até 900px)
+   ------------------------------------------------------------
+   Por que 900px? É o ponto em que, num monitor médio, o grid de
+   cards de "Cuidados Essenciais" já formaria 4 colunas de menos
+   de 220px cada — largura insuficiente para acomodar título +
+   imagem + texto sem espremer o conteúdo. Reduzimos o mínimo do
+   grid e os espaçamentos gerais para o layout "respirar melhor"
+   num espaço menor, mantendo 2-3 colunas confortáveis.
+================================================================ */
+@media (max-width: 900px){
 
-#cuidados article img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover; /* Garante que a imagem preencha a área sem distorcer */
-  border-radius: 6px;
-  margin-top: 15px;
-}
-
-#cuidados article p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-/* ==========================================================================
-   4. COMPONENTES: GALERIA DE PETS (CSS GRID)
-   ========================================================================== */
-
-#galeria {
-  display: grid;
-  /* Grid responsivo: cria colunas automáticas com mínimo de 250px cada */
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-}
-
-#galeria h2 {
-  grid-column: 1 / -1; /* O título ocupa toda a largura da grade */
-}
-
-/* Elementos da Galeria (figure, img, figcaption) */
-#galeria figure {
-  margin: 0;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: var(--bg-card);
-}
-
-#galeria img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover; /* Mantém as proporções cortando o excesso */
-  display: block;
-}
-
-#galeria figcaption {
-  padding: 10px;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  text-align: center;
-  background-color: #f9fafb;
-}
-
-/* ==========================================================================
-   5. DICAS RÁPIDAS E CONTEÚDOS EDUCATIVOS
-   ========================================================================== */
-
-#dicas ul, #html-semantico ul, #aprenda-css ul {
-  padding-left: 20px;
-}
-
-#dicas li, #html-semantico li, #aprenda-css li {
-  margin-bottom: 10px;
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
-   6. RODAPÉ (FOOTER)
-   ========================================================================== */
-
-footer {
-  background-color: var(--bg-card);
-  border-top: 1px solid var(--border);
-  text-align: center;
-  padding: 30px 20px;
-  margin-top: 40px;
-}
-
-footer p {
-  margin-bottom: 8px;
-  color: var(--text-muted);
-}
-
-footer nav {
-  margin-top: 15px;
-}
-
-/* ==========================================================================
-   7. MEDIA QUERIES (BREAKPOINTS DE RESPONSIVIDADE)
-   ========================================================================== */
-
-/* 📱 CELULAR (Telas com até 600px de largura)
-   Alterações: navegação empilhada, fontes ajustadas, espaçamento reduzido. */
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 1.8rem;
+  main{
+    padding: 32px 20px; /* Reduz o respiro lateral, já que a tela é mais estreita */
   }
 
-  /* O menu de navegação passa a ser exibido em coluna vertical para facilitar o toque */
-  nav ul {
+  section{
+    margin-bottom: 48px; /* Espaçamento entre seções um pouco menor */
+  }
+
+  /* Cards de Cuidados Essenciais: colunas um pouco mais estreitas,
+     naturalmente resultando em 2 colunas na maioria dos tablets */
+  #cuidados-essenciais{
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  /* Galeria: reduz para colunas menores, favorecendo 2-3 fotos por linha */
+  #galeria{
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+  }
+
+  header{
+    padding: 20px 24px;
+  }
+}
+
+/* ================================================================
+   MEDIA QUERY — CELULAR (até 600px)
+   ------------------------------------------------------------
+   Por que 600px? Abaixo dessa largura, mesmo 2 colunas deixam
+   cada card com menos de ~180px úteis — texto e imagem ficam
+   apertados e difíceis de tocar/ler. A partir daqui, priorizamos
+   uma única coluna, fonte menor no cabeçalho e menu de navegação
+   empilhado (mais fácil de tocar com o dedo).
+================================================================ */
+@media (max-width: 600px){
+
+  main{
+    padding: 24px 16px;
+  }
+
+  section h2{
+    font-size: 1.3rem; /* Título um pouco menor, proporcional à tela */
+  }
+
+  /* HEADER: título e navegação empilham em coluna, e o menu
+     deixa de ficar em linha para ficar mais fácil de tocar */
+  header{
     flex-direction: column;
-    gap: 8px;
+    align-items: flex-start;
+    padding: 20px;
   }
 
-  nav a {
-    display: block;
-    padding: 10px;
+  header h1{
+    font-size: 1.5rem;
   }
 
-  section {
-    padding: 16px;
+  header nav ul{
+    flex-direction: column; /* Um link embaixo do outro, mais fácil de tocar no celular */
+    gap: 10px;
+    width: 100%;
   }
 
-  /* Na galeria em telas muito pequenas, forçamos 1 única coluna */
-  #galeria {
+  /* CARDS: uma única coluna, já que não há espaço horizontal
+     suficiente para manter a leitura confortável em 2 colunas */
+  #cuidados-essenciais{
     grid-template-columns: 1fr;
-  }
-}
-
-/* 📑 TABLET (Telas entre 601px e 900px de largura)
-   Alterações: transição de layout intermediária com 2 colunas para imagens e cards. */
-@media (min-width: 601px) and (max-width: 900px) {
-  #cuidados article {
-    flex: 1 1 45%; /* Garante 2 cards por linha no tablet */
+    gap: 18px;
   }
 
-  #galeria {
-    grid-template-columns: repeat(2, 1fr); /* Força exatamente 2 colunas na galeria */
+  #cuidados-essenciais article img{
+    height: 200px; /* Em coluna única sobra largura, então a imagem pode ser um pouco mais alta */
   }
-}
 
-/* 🖥️ DESKTOP (Telas acima de 901px de largura)
-   Alterações: aproveitamento total do espaço com múltiplas colunas e efeitos mais amplos. */
-@media (min-width: 901px) {
-  #galeria {
-    grid-template-columns: repeat(3, 1fr); /* 3 colunas completas para visualização ampla */
+  /* GALERIA: cai para 2 colunas pequenas; em telas muito estreitas
+     (abaixo de ~340px) o auto-fit já reduz sozinho para 1 coluna,
+     sem precisar de outra media query específica para isso */
+  #galeria{
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+  }
+
+  #dicas-rapidas{
+    grid-template-columns: 1fr; /* Uma dica por linha, mais fácil de ler rolando a tela */
+  }
+
+  footer nav ul{
+    flex-direction: column;
+    gap: 10px;
   }
 }
